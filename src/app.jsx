@@ -1639,8 +1639,8 @@
                 )}
 
                 {/* --- CALCULATOR VIEW --- */}
-                <div className={`flex flex-col flex-1 pb-20 ${activeTab === 'calc' ? 'flex' : 'hidden'}`}>
-                  <div className="p-4 flex flex-col gap-3 h-full">
+                <div className={`flex flex-col flex-1 min-h-0 pb-20 ${activeTab === 'calc' ? 'flex' : 'hidden'}`}>
+                  <div className="p-4 flex flex-col gap-3 flex-1 min-h-0">
                     <div className="flex justify-end items-center px-2 pt-4 relative z-20 shrink-0 w-full">
                       <div className="flex items-center gap-2">
                         <input type="file" accept="image/*" ref={fileInputRef} onChange={handleImageUpload} className="hidden" />
@@ -1655,8 +1655,8 @@
                     </div>
 
                     <div className="flex-1 w-full flex flex-col overflow-hidden relative min-h-0 h-0 mb-4 px-3">
-                      <div className="flex-1 overflow-y-auto flex flex-col justify-end space-y-[6px] mb-2 z-10 min-h-0 h-0" style={{ maskImage: 'linear-gradient(to bottom, transparent 0%, black 20%, black 100%)', WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, black 20%, black 100%)' }}>
-                        {history.slice(0, 8).reverse().map((item, i) => (
+                      <div className="flex-1 overflow-y-auto flex flex-col-reverse space-y-[6px] space-y-reverse mb-2 z-10 min-h-0 h-0" style={{ maskImage: 'linear-gradient(to bottom, transparent 0%, black 20%, black 100%)', WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, black 20%, black 100%)' }}>
+                        {history.slice(0, 8).map((item, i) => (
                           <button key={i} onClick={() => handleCopyHistory(item.result, i)} className="w-full flex items-center justify-end gap-2 px-2 active:scale-[0.99] transition-transform group">
                             {copiedHistIdx === i && <span className="text-[12px] font-bold text-green-600 dark:text-[#10B981] shrink-0">{t('resultCopied')}</span>}
                             <span className={`text-[20px] sm:text-[22px] font-medium tracking-wide text-right break-all transition-colors ${copiedHistIdx === i ? 'text-green-600 dark:text-[#10B981]' : 'text-gray-500 dark:text-[#8F9BB3] group-active:text-blue-600 dark:group-active:text-[#3B82F6]'}`}>
@@ -1695,7 +1695,7 @@
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-4 gap-3 mt-auto w-full max-w-[360px] mx-auto px-1 pb-4 shrink-0">
+                    <div className="grid grid-cols-4 gap-3 [@media(max-height:620px)]:gap-2 mt-auto w-full max-w-[360px] mx-auto px-1 pb-4 [@media(max-height:620px)]:pb-2 shrink-0">
                       <Button onClick={onBackspaceClick} onPointerDown={handleBackspacePointerDown} onPointerUp={clearHoldTimer} onPointerLeave={clearHoldTimer} onContextMenu={(e) => e.preventDefault()} className="bg-gray-200 dark:bg-[#1A202C] text-gray-700 dark:text-[#8F9BB3] border border-gray-300 dark:border-[#ffffff05]">
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path><line x1="18" y1="9" x2="12" y2="15"></line><line x1="12" y1="9" x2="18" y2="15"></line></svg>
                       </Button>
